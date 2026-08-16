@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wander &amp; Tide — Chase the Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8EC;
+  --cream-2:#FFF1DA;
+  --ink:#1E2A2A;
+  --teal:#0B6E68;
+  --teal-deep:#08514D;
+  --coral:#FF6B52;
+  --coral-deep:#E44F37;
+  --sun:#FFC24B;
+  --sky:#4FB6D8;
+  --paper:#FFFDF8;
+  --line: rgba(30,42,42,0.14);
+  --shadow: 0 20px 45px rgba(8,55,52,0.16);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans', sans-serif;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+h1,h2,h3,h4{
+  font-family:'Fraunces', serif;
+  margin:0;
+  letter-spacing:-0.01em;
+}
+.eyebrow{
+  font-family:'Space Mono', monospace;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  font-size:0.72rem;
+  font-weight:700;
+  color:var(--coral-deep);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;height:2px;
+  background:var(--coral-deep);
+  display:inline-block;
+}
+.wrap{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 32px;
+}
+button{font-family:inherit;cursor:pointer;}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 26px;
+  border-radius:100px;
+  font-weight:700;
+  font-size:0.95rem;
+  border:2px solid transparent;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+.btn-primary{
+  background:var(--coral);
+  color:var(--paper);
+  box-shadow:0 12px 26px rgba(255,107,82,0.38);
+}
+.btn-primary:hover{transform:translateY(-3px) rotate(-0.5deg); box-shadow:0 16px 30px rgba(255,107,82,0.48);}
+.btn-outline{
+  background:transparent;
+  border-color:var(--ink);
+  color:var(--ink);
+}
+.btn-outline:hover{background:var(--ink); color:var(--cream);}
+.btn-ghost-light{
+  background:rgba(255,255,255,0.14);
+  border-color:rgba(255,255,255,0.5);
+  color:#fff;
+  backdrop-filter:blur(6px);
+}
+.btn-ghost-light:hover{background:#fff;color:var(--teal-deep);}
+
+/* ===== Header ===== */
+header{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:200;
+  padding:22px 0;
+  transition:all .35s ease;
+}
+header.scrolled{
+  padding:12px 0;
+  background:rgba(255,248,236,0.88);
+  backdrop-filter:blur(14px);
+  box-shadow:0 6px 24px rgba(8,55,52,0.08);
+}
+.nav-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Fraunces', serif;
+  font-weight:700;
+  font-size:1.35rem;
+  color:var(--ink);
+  text-decoration:none;
+}
+header.scrolled .logo, header.scrolled .nav-links a, header.scrolled .icon-btn svg{
+  color:var(--ink);
+}
+.logo svg{width:30px;height:30px;}
+.nav-links{
+  display:flex;
+  gap:34px;
+  list-style:none;
+  padding:0;margin:0;
+  font-weight:600;
+  font-size:0.95rem;
+}
+.nav-links a{
+  text-decoration:none;
+  position:relative;
+  padding:4px 0;
+  color:var(--ink);
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-2px;
+  width:0%;height:2px;
+  background:var(--coral);
+  transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:14px;}
+.hamburger{display:none;background:none;border:none;padding:6px;}
+.hamburger span{display:block;width:26px;height:3px;background:var(--ink);margin:5px 0;border-radius:3px;transition:all .3s ease;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-end;
+  overflow:hidden;
+}
+.hero-media{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(8,45,42,0.35) 0%, rgba(8,45,42,0.25) 40%, rgba(6,30,28,0.85) 100%),
+    url('https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloons_over_Cappadocia_1.jpg?width=1800') center/cover no-repeat;
+  transform:scale(1.08);
+  animation:heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1.08);} to{transform:scale(1);}}
+.hero-content{
+  position:relative;
+  z-index:5;
+  width:100%;
+  padding:170px 0 60px;
+  color:#fff;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.4fr 0.8fr;
+  gap:40px;
+  align-items:end;
+}
+.hero h1{
+  font-size:clamp(2.8rem, 6vw, 5.2rem);
+  line-height:0.98;
+  font-weight:600;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--sun);
+}
+.hero-sub{
+  margin-top:22px;
+  font-size:1.15rem;
+  max-width:480px;
+  color:rgba(255,255,255,0.88);
+  line-height:1.6;
+}
+.hero-side{
+  border-left:1px dashed rgba(255,255,255,0.4);
+  padding-left:30px;
+}
+.hero-side p{
+  font-family:'Space Mono', monospace;
+  font-size:0.85rem;
+  line-height:1.8;
+  color:rgba(255,255,255,0.75);
+}
+.hero-btns{
+  margin-top:34px;
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+/* Search / boarding console */
+.console{
+  position:relative;
+  z-index:5;
+  margin-top:56px;
+  background:var(--paper);
+  border-radius:22px;
+  padding:22px 26px;
+  box-shadow:var(--shadow);
+  display:grid;
+  grid-template-columns:repeat(4,1fr) auto;
+  gap:18px;
+  align-items:end;
+}
+.console .field{display:flex;flex-direction:column;gap:6px;}
+.console label{
+  font-family:'Space Mono',monospace;
+  font-size:0.68rem;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--teal-deep);
+  font-weight:700;
+}
+.console select, .console input{
+  border:none;
+  border-bottom:2px solid var(--line);
+  background:transparent;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1rem;
+  font-weight:600;
+  padding:6px 0;
+  color:var(--ink);
+}
+.console select:focus, .console input:focus{outline:none; border-color:var(--coral);}
+.console .btn-primary{width:100%;justify-content:center;}
+
+/* ===== Marquee ===== */
+.marquee-band{
+  background:var(--ink);
+  padding:16px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.marquee-track{
+  display:inline-flex;
+  gap:40px;
+  animation:scroll-left 26s linear infinite;
+}
+.marquee-track span{
+  font-family:'Space Mono',monospace;
+  font-size:0.95rem;
+  letter-spacing:0.04em;
+  color:var(--cream-2);
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+}
+.marquee-track span b{color:var(--sun);}
+@keyframes scroll-left{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* ===== Section generic ===== */
+section{padding:120px 0;position:relative;}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:30px;
+  margin-bottom:56px;
+  flex-wrap:wrap;
+}
+.section-head h2{
+  font-size:clamp(2.1rem,4vw,3.2rem);
+  margin-top:14px;
+  font-weight:600;
+}
+.section-head p{
+  max-width:380px;
+  color:rgba(30,42,42,0.65);
+  line-height:1.6;
+  font-size:0.98rem;
+}
+.reveal{opacity:0; transform:translateY(36px); transition:opacity .8s ease, transform .8s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ===== About / Story ===== */
+.about-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:64px;
+  align-items:center;
+}
+.about-media{
+  position:relative;
+}
+.about-media img{
+  width:100%;
+  border-radius:24px;
+  height:460px;
+  object-fit:cover;
+  box-shadow:var(--shadow);
+}
+.about-badge{
+  position:absolute;
+  bottom:-24px;left:-24px;
+  background:var(--sun);
+  color:var(--ink);
+  padding:18px 22px;
+  border-radius:18px;
+  box-shadow:0 14px 28px rgba(0,0,0,0.18);
+  max-width:200px;
+  transform:rotate(-3deg);
+}
+.about-badge strong{
+  display:block;
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;
+  line-height:1;
+  margin-bottom:6px;
+}
+.about-badge span{font-size:0.78rem; font-weight:600; line-height:1.35; display:block;}
+.about-copy h2{
+  font-size:clamp(1.9rem,3.2vw,2.6rem);
+  margin-top:14px;
+  line-height:1.12;
+  font-weight:600;
+}
+.about-copy p{
+  margin-top:20px;
+  color:rgba(30,42,42,0.7);
+  line-height:1.7;
+  font-size:1.02rem;
+}
+.about-stats{
+  display:flex;
+  gap:36px;
+  margin-top:34px;
+  padding-top:28px;
+  border-top:1px dashed var(--line);
+}
+.about-stats strong{
+  display:block;
+  font-family:'Fraunces',serif;
+  font-size:1.8rem;
+  color:var(--coral-deep);
+}
+.about-stats span{
+  font-size:0.8rem;
+  color:rgba(30,42,42,0.6);
+  font-weight:600;
+}
+@media (max-width:860px){
+  .about-grid{grid-template-columns:1fr; gap:70px;}
+  .about-media img{height:320px;}
+}
+
+/* ===== Boarding pass cards (signature) ===== */
+.pass-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:34px;
+}
+.pass{
+  background:var(--paper);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  box-shadow:0 16px 34px rgba(8,55,52,0.12);
+  transition:transform .35s ease, box-shadow .35s ease;
+  position:relative;
+}
+.pass:hover{transform:translateY(-8px); box-shadow:0 24px 44px rgba(8,55,52,0.2);}
+.pass-photo{
+  height:220px;
+  position:relative;
+  overflow:hidden;
+}
+.pass-photo img{width:100%;height:100%;object-fit:cover; transition:transform .6s ease;}
+.pass:hover .pass-photo img{transform:scale(1.08);}
+.pass-code{
+  position:absolute;
+  top:14px;left:14px;
+  background:rgba(8,45,42,0.55);
+  backdrop-filter:blur(6px);
+  color:#fff;
+  font-family:'Space Mono',monospace;
+  font-size:0.75rem;
+  padding:6px 12px;
+  border-radius:100px;
+  letter-spacing:0.08em;
+}
+.pass-price{
+  position:absolute;
+  top:14px;right:14px;
+  background:var(--sun);
+  color:var(--ink);
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:0.78rem;
+  padding:6px 12px;
+  border-radius:100px;
+}
+.perforation{
+  position:relative;
+  height:0;
+}
+.perforation::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:-1px;
+  border-top:2px dashed rgba(30,42,42,0.22);
+}
+.perforation .hole{
+  position:absolute;
+  top:-11px;
+  width:22px;height:22px;
+  background:var(--cream);
+  border-radius:50%;
+}
+.perforation .hole.l{left:-11px;}
+.perforation .hole.r{right:-11px;}
+.pass-info{
+  padding:22px 22px 24px;
+}
+.pass-info .route{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Space Mono',monospace;
+  font-size:0.72rem;
+  color:var(--teal-deep);
+  font-weight:700;
+  letter-spacing:0.06em;
+  margin-bottom:10px;
+}
+.pass-info .route svg{width:16px;height:16px;flex-shrink:0;}
+.pass-info h3{
+  font-size:1.4rem;
+  font-weight:600;
+  margin-bottom:6px;
+}
+.pass-info .meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px dashed var(--line);
+}
+.pass-info .duration{
+  font-size:0.85rem;
+  color:rgba(30,42,42,0.6);
+  font-weight:600;
+}
+.pass-info .barcode{
+  display:flex;
+  gap:2px;
+  align-items:flex-end;
+  height:20px;
+}
+.pass-info .barcode i{
+  display:block;
+  width:3px;
+  background:var(--ink);
+  opacity:0.55;
+}
+
+/* ===== Why us ===== */
+.why-section{
+  background:var(--teal);
+  color:#fff;
+  border-radius:48px;
+  margin:0 24px;
+  padding:100px 0;
+}
+.why-section .wrap{max-width:1192px;}
+.why-section .section-head p{color:rgba(255,255,255,0.75);}
+.why-section .eyebrow{color:var(--sun);}
+.why-section .eyebrow::before{background:var(--sun);}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+  background:rgba(255,255,255,0.18);
+  border-radius:24px;
+  overflow:hidden;
+}
+.feature{
+  background:var(--teal);
+  padding:38px 28px;
+  transition:background .3s ease;
+}
+.feature:hover{background:var(--teal-deep);}
+.feature svg{width:34px;height:34px;color:var(--sun);margin-bottom:22px;}
+.feature h4{font-size:1.1rem;font-weight:600;margin-bottom:10px;}
+.feature p{font-size:0.9rem;line-height:1.6;color:rgba(255,255,255,0.72);}
+
+/* ===== Trips / packages ===== */
+.trip-list{display:flex;flex-direction:column;gap:2px;background:var(--line);border-radius:22px;overflow:hidden;}
+.trip-row{
+  background:var(--paper);
+  display:grid;
+  grid-template-columns:120px 1.6fr 1fr 1fr auto;
+  align-items:center;
+  gap:24px;
+  padding:22px 28px;
+  transition:background .25s ease;
+}
+.trip-row:hover{background:var(--cream-2);}
+.trip-num{
+  font-family:'Space Mono',monospace;
+  font-size:0.85rem;
+  color:var(--coral-deep);
+  font-weight:700;
+}
+.trip-name h4{font-size:1.25rem;font-weight:600;}
+.trip-name span{font-size:0.85rem;color:rgba(30,42,42,0.55);}
+.trip-days, .trip-price{font-family:'Space Mono',monospace;font-size:0.9rem;font-weight:700;color:var(--teal-deep);}
+.trip-price{color:var(--coral-deep);font-size:1.05rem;}
+.trip-row .btn-outline{padding:10px 18px;font-size:0.82rem;white-space:nowrap;}
+
+/* ===== How it works ===== */
+.how-grid{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr;
+  gap:26px;
+  align-items:start;
+}
+.how-step{max-width:280px;}
+.how-num{
+  display:inline-block;
+  font-family:'Space Mono',monospace;
+  font-size:0.85rem;
+  font-weight:700;
+  color:var(--paper);
+  background:var(--coral);
+  padding:6px 12px;
+  border-radius:100px;
+  margin-bottom:18px;
+}
+.how-step h4{font-size:1.25rem; font-weight:600; margin-bottom:10px;}
+.how-step p{font-size:0.92rem; line-height:1.65; color:rgba(30,42,42,0.65);}
+.stub-line{
+  height:2px;
+  margin-top:34px;
+  background-image:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+}
+@media (max-width:860px){
+  .how-grid{grid-template-columns:1fr;}
+  .stub-line{display:none;}
+  .how-step{max-width:none;}
+}
+
+/* ===== Gallery ===== */
+.gallery-masonry{
+  columns:4 220px;
+  column-gap:18px;
+}
+.gallery-masonry img{
+  width:100%;
+  border-radius:16px;
+  margin-bottom:18px;
+  break-inside:avoid;
+  transition:transform .4s ease, filter .4s ease;
+  filter:saturate(0.95);
+}
+.gallery-masonry img:hover{transform:scale(1.02); filter:saturate(1.15);}
+
+/* ===== Testimonials ===== */
+.testi-wrap{
+  background:var(--cream-2);
+  border-radius:var(--radius-lg);
+  padding:70px;
+  position:relative;
+  overflow:hidden;
+}
+.testi-slide{display:none; text-align:center; max-width:680px; margin:0 auto;}
+.testi-slide.active{display:block; animation:fadeUp .6s ease;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+.testi-slide img{
+  width:74px;height:74px;
+  border-radius:50%;
+  margin:0 auto 22px;
+  border:4px solid var(--paper);
+  box-shadow:0 8px 18px rgba(8,55,52,0.18);
+}
+.testi-slide p.quote{
+  font-family:'Fraunces',serif;
+  font-style:italic;
+  font-size:1.5rem;
+  line-height:1.5;
+  color:var(--ink);
+  margin-bottom:20px;
+}
+.testi-slide .who{font-weight:700;}
+.testi-slide .role{
+  font-family:'Space Mono',monospace;
+  font-size:0.78rem;
+  color:var(--teal-deep);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+.testi-dots{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:36px;
+}
+.testi-dots button{
+  width:10px;height:10px;
+  border-radius:50%;
+  border:none;
+  background:rgba(30,42,42,0.22);
+  padding:0;
+  transition:all .3s ease;
+}
+.testi-dots button.active{background:var(--coral); width:26px; border-radius:6px;}
+
+/* ===== FAQ ===== */
+.faq-list{
+  max-width:820px;
+  border-top:1px solid var(--line);
+}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;
+  background:none;
+  border:none;
+  padding:26px 4px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  text-align:left;
+  font-family:'Fraunces',serif;
+  font-size:1.2rem;
+  font-weight:500;
+  color:var(--ink);
+}
+.faq-icon{
+  flex-shrink:0;
+  width:32px;height:32px;
+  border-radius:50%;
+  background:var(--cream-2);
+  color:var(--coral-deep);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  font-family:'Space Mono',monospace;
+  transition:transform .3s ease, background .3s ease;
+}
+.faq-item.open .faq-icon{background:var(--coral); color:#fff; transform:rotate(45deg);}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a p{
+  padding:0 4px 26px;
+  color:rgba(30,42,42,0.68);
+  line-height:1.7;
+  font-size:0.96rem;
+  max-width:640px;
+}
+
+/* ===== Newsletter ===== */
+.news-band{
+  background:linear-gradient(120deg, var(--coral) 0%, #FF9260 100%);
+  border-radius:40px;
+  margin:0 24px;
+  padding:70px 60px;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+  position:relative;
+  overflow:hidden;
+}
+.news-band::after{
+  content:"✈";
+  position:absolute;
+  right:-30px; top:-40px;
+  font-size:14rem;
+  opacity:0.12;
+  transform:rotate(20deg);
+}
+.news-band h3{font-size:2rem; max-width:420px; font-weight:600;}
+.news-form{
+  display:flex;
+  gap:10px;
+  background:rgba(255,255,255,0.16);
+  padding:8px;
+  border-radius:100px;
+  backdrop-filter:blur(6px);
+  flex:1;
+  min-width:300px;
+  max-width:440px;
+}
+.news-form input{
+  flex:1;
+  border:none;
+  background:transparent;
+  padding:12px 18px;
+  color:#fff;
+  font-size:0.95rem;
+}
+.news-form input::placeholder{color:rgba(255,255,255,0.75);}
+.news-form input:focus{outline:none;}
+.news-form button{
+  background:var(--ink);
+  color:#fff;
+  border:none;
+  padding:12px 24px;
+  border-radius:100px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.news-msg{margin-top:10px; font-family:'Space Mono',monospace; font-size:0.8rem; color:#fff; display:none;}
+
+/* ===== Footer ===== */
+footer{
+  background:var(--ink);
+  color:var(--cream-2);
+  padding:80px 0 30px;
+  margin-top:60px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:50px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+.footer-grid .logo{color:#fff;}
+.footer-grid p{color:rgba(255,241,218,0.6); font-size:0.92rem; line-height:1.6; margin-top:14px; max-width:280px;}
+.footer-col h5{
+  font-family:'Space Mono',monospace;
+  text-transform:uppercase;
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  color:var(--sun);
+  margin-bottom:18px;
+}
+.footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;}
+.footer-col a{text-decoration:none; color:rgba(255,241,218,0.75); font-size:0.94rem; transition:color .2s ease;}
+.footer-col a:hover{color:var(--sun);}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:26px;
+  font-size:0.82rem;
+  color:rgba(255,241,218,0.5);
+  flex-wrap:wrap;
+  gap:14px;
+}
+.socials{display:flex;gap:14px;}
+.socials a{
+  width:38px;height:38px;
+  border-radius:50%;
+  border:1px solid rgba(255,241,218,0.25);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s ease;
+}
+.socials a:hover{background:var(--coral); border-color:var(--coral);}
+.socials svg{width:16px;height:16px;}
+
+/* ===== Scroll top ===== */
+.to-top{
+  position:fixed;
+  right:26px;bottom:26px;
+  width:52px;height:52px;
+  border-radius:50%;
+  background:var(--coral);
+  color:#fff;
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 26px rgba(255,107,82,0.4);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(14px);
+  transition:all .3s ease;
+  z-index:150;
+}
+.to-top.show{opacity:1; pointer-events:auto; transform:translateY(0);}
+.to-top svg{width:20px;height:20px;}
+
+/* ===== Responsive ===== */
+@media (max-width:1080px){
+  .pass-grid{grid-template-columns:repeat(2,1fr);}
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .console{grid-template-columns:repeat(2,1fr);}
+  .gallery-masonry{columns:3 180px;}
+}
+@media (max-width:860px){
+  .nav-links, .nav-cta .btn-outline{display:none;}
+  .hamburger{display:block;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-side{border-left:none; border-top:1px dashed rgba(255,255,255,0.35); padding-left:0; padding-top:20px; margin-top:20px;}
+  .trip-row{grid-template-columns:1fr; text-align:left; gap:8px;}
+  .trip-row .btn-outline{width:fit-content; margin-top:10px;}
+  .news-band{padding:50px 30px;}
+  .testi-wrap{padding:40px 26px;}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px;}
+  .pass-grid{grid-template-columns:1fr;}
+  .feature-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .console{grid-template-columns:1fr; padding:20px;}
+  section{padding:80px 0;}
+  .gallery-masonry{columns:2 140px;}
+  .why-section, .news-band{margin:0 14px; border-radius:30px;}
+  .news-band h3{font-size:1.5rem;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+
+/* Mobile nav panel */
+.mobile-nav{
+  position:fixed;
+  inset:0;
+  background:var(--teal-deep);
+  z-index:300;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:34px;
+  transform:translateY(-100%);
+  transition:transform .45s ease;
+}
+.mobile-nav.open{transform:translateY(0);}
+.mobile-nav a{
+  color:#fff;
+  font-family:'Fraunces',serif;
+  font-size:2rem;
+  text-decoration:none;
+}
+.mobile-nav .close-btn{
+  position:absolute;
+  top:26px;right:26px;
+  background:none;border:none;color:#fff;
+}
+.mobile-nav .close-btn svg{width:28px;height:28px;}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="wrap nav-row">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M2 16.5L21 8.5C22 8 22 6.7 21 6.3L4 3.5C3.3 3.4 2.8 4 3 4.7L5 10L2 12L5 13.5L4 19C3.8 19.7 4.3 20.3 5 20.1L14 17.5" stroke="var(--coral)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Wander &amp; Tide
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#trips">Packages</a>
+      <a href="#stories">Stories</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+      <a href="#trips" class="btn btn-primary">Plan my trip</a>
+      <button class="hamburger" id="hamBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" id="closeNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg></button>
+  <a href="#about">About</a>
+  <a href="#destinations">Destinations</a>
+  <a href="#trips">Packages</a>
+  <a href="#stories">Stories</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="hero-media"></div>
+  <div class="wrap hero-content">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" style="color:var(--sun)"><span style="width:22px;height:2px;background:var(--sun);display:inline-block;"></span>Boarding now</span>
+        <h1>Chase the<br><em>horizon,</em> not the<br>ordinary.</h1>
+        <p class="hero-sub">We design trips that feel like stories worth retelling — hand-picked routes, local guides, and just enough spontaneity to make it unforgettable.</p>
+        <div class="hero-btns">
+          <a href="#trips" class="btn btn-primary">Browse packages</a>
+          <a href="#destinations" class="btn btn-ghost-light">See destinations</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <p>DEPARTURES / 2026<br>32 COUNTRIES · 118 ROUTES<br>4.9★ FROM 6,200+ TRAVELERS</p>
+      </div>
+    </div>
+
+    <div class="console reveal in">
+      <div class="field">
+        <label>Flying from</label>
+        <select><option>Dhaka (DAC)</option><option>Kolkata (CCU)</option><option>Singapore (SIN)</option></select>
+      </div>
+      <div class="field">
+        <label>Destination</label>
+        <select><option>Bali, Indonesia</option><option>Santorini, Greece</option><option>Kyoto, Japan</option><option>Reykjavik, Iceland</option></select>
+      </div>
+      <div class="field">
+        <label>Depart</label>
+        <input type="date">
+      </div>
+      <div class="field">
+        <label>Travelers</label>
+        <select><option>2 Adults</option><option>1 Adult</option><option>Family (4)</option></select>
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" id="searchBtn">Search trips</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-band">
+  <div class="marquee-track" id="marqueeTrack">
+    <span><b>BALI</b> ✦ <b>SANTORINI</b> ✦ <b>KYOTO</b> ✦ <b>MACHU PICCHU</b> ✦ <b>PETRA</b> ✦ <b>REYKJAVÍK</b> ✦ <b>PARIS</b> ✦ <b>NEW YORK</b> ✦</span>
+    <span><b>BALI</b> ✦ <b>SANTORINI</b> ✦ <b>KYOTO</b> ✦ <b>MACHU PICCHU</b> ✦ <b>PETRA</b> ✦ <b>REYKJAVÍK</b> ✦ <b>PARIS</b> ✦ <b>NEW YORK</b> ✦</span>
+  </div>
+</div>
+
+<!-- ================= ABOUT / STORY ================= -->
+<section id="about">
+  <div class="wrap about-grid reveal">
+    <div class="about-media">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloon_start_in_Cappadocia_2014.jpg?width=800" alt="Travelers watching a hot air balloon launch at sunrise">
+      <div class="about-badge">
+        <strong>9 yrs</strong>
+        <span>Planning trips people actually remember</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">Our story</span>
+      <h2>Started with one overbooked group tour — and a promise to do it differently.</h2>
+      <p>In 2017, three of us got stuck on a 40-person coach tour through Southeast Asia, herded past every landmark with ten minutes to take a photo. We swore the next trip we planned would feel like an invitation, not a schedule. Wander &amp; Tide is that promise, scaled up: small groups, local partners we've known for years, and itineraries with room to get pleasantly lost.</p>
+      <div class="about-stats">
+        <div><strong>6,200+</strong><span>Travelers guided</span></div>
+        <div><strong>32</strong><span>Countries covered</span></div>
+        <div><strong>4.9★</strong><span>Average trip rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTINATIONS (boarding pass cards) ================= -->
+<section id="destinations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Where to next</span>
+        <h2>Six boarding passes,<br>six kinds of wonder.</h2>
+      </div>
+      <p>Every route below is one we've flown ourselves — vetted guides, real reviews, no filler days.</p>
+    </div>
+
+    <div class="pass-grid" id="passGrid">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section id="why">
+  <div class="why-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Why travel with us</span>
+          <h2>Less logistics.<br>More looking around.</h2>
+        </div>
+        <p>We handle the boring parts so your itinerary stays full of the good ones.</p>
+      </div>
+      <div class="feature-grid reveal">
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <h4>Local-first guides</h4>
+          <p>Every trip is led by someone who actually lives there — not a script read from a bus microphone.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <h4>Flexible dates</h4>
+          <p>Plans change. Rebook any package up to 14 days before departure at no extra cost.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l2-7h14l2 7"/><path d="M5 12v7h14v-7"/><path d="M9 19v-4h6v4"/></svg>
+          <h4>Handpicked stays</h4>
+          <p>Boutique hotels and family-run guesthouses we've personally slept in — no surprise chain hotels.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.2-9.5-9.6C.7 7.6 3 4 6.5 4 9 4 11 6 12 7.5 13 6 15 4 17.5 4 21 4 23.3 7.6 21.5 11.4 19 15.8 12 21 12 21z"/></svg>
+          <h4>Small groups</h4>
+          <p>Most trips cap at 12 travelers, so nobody's waving a flag to keep the group together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRIPS / PACKAGES ================= -->
+<section id="trips">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Featured packages</span>
+        <h2>Trips ready to book<br>this season.</h2>
+      </div>
+      <p>All-inclusive: flights, stays, local transport and at least one meal you'll be talking about for years.</p>
+    </div>
+
+    <div class="trip-list reveal">
+      <div class="trip-row">
+        <div class="trip-num">01</div>
+        <div class="trip-name"><h4>Bali Bliss Escape</h4><span>Rice terraces, sea temples &amp; sunrise yoga</span></div>
+        <div class="trip-days">7 DAYS</div>
+        <div class="trip-price">$1,240</div>
+        <a href="#contact" class="btn btn-outline">Book trip</a>
+      </div>
+      <div class="trip-row">
+        <div class="trip-num">02</div>
+        <div class="trip-name"><h4>Greek Island Hopper</h4><span>Santorini, Naxos &amp; Milos by ferry</span></div>
+        <div class="trip-days">10 DAYS</div>
+        <div class="trip-price">$2,150</div>
+        <a href="#contact" class="btn btn-outline">Book trip</a>
+      </div>
+      <div class="trip-row">
+        <div class="trip-num">03</div>
+        <div class="trip-name"><h4>Japan in Bloom</h4><span>Kyoto temples to Tokyo neon</span></div>
+        <div class="trip-days">8 DAYS</div>
+        <div class="trip-price">$1,890</div>
+        <a href="#contact" class="btn btn-outline">Book trip</a>
+      </div>
+      <div class="trip-row">
+        <div class="trip-num">04</div>
+        <div class="trip-name"><h4>Andes Adventure</h4><span>Cusco, Sacred Valley &amp; Machu Picchu trek</span></div>
+        <div class="trip-days">6 DAYS</div>
+        <div class="trip-price">$1,560</div>
+        <a href="#contact" class="btn btn-outline">Book trip</a>
+      </div>
+      <div class="trip-row">
+        <div class="trip-num">05</div>
+        <div class="trip-name"><h4>Iceland Ring Road</h4><span>Waterfalls, glaciers &amp; northern lights</span></div>
+        <div class="trip-days">9 DAYS</div>
+        <div class="trip-price">$2,340</div>
+        <a href="#contact" class="btn btn-outline">Book trip</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">How booking works</span>
+        <h2>From "maybe someday"<br>to wheels up.</h2>
+      </div>
+      <p>Three steps, no call centers. A real trip designer replies to every message.</p>
+    </div>
+    <div class="how-grid reveal">
+      <div class="how-step">
+        <span class="how-num">01</span>
+        <h4>Pick a route</h4>
+        <p>Browse packages or tell us a mood — beach reset, mountain trek, city food crawl — and we'll shortlist three.</p>
+      </div>
+      <div class="stub-line" aria-hidden="true"></div>
+      <div class="how-step">
+        <span class="how-num">02</span>
+        <h4>Lock your dates</h4>
+        <p>We hold your spot for 48 hours while you check flights and get the days blocked off with work.</p>
+      </div>
+      <div class="stub-line" aria-hidden="true"></div>
+      <div class="how-step">
+        <span class="how-num">03</span>
+        <h4>Get your dossier</h4>
+        <p>A full itinerary, packing notes, and your guide's number land in your inbox two weeks before departure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">From the field</span>
+        <h2>Postcards from<br>past trips.</h2>
+      </div>
+      <p>A handful of frames our travelers and guides have sent back over the past year.</p>
+    </div>
+    <div class="gallery-masonry reveal">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_skyline.jpg?width=700" alt="New York City skyline">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beaches_of_the_Maldives.jpg?width=700" alt="Turquoise beach in the Maldives">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eiffel_Tower_Paris_01.JPG?width=700" alt="Eiffel Tower in Paris">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sahara_desert.jpg?width=700" alt="Golden Sahara desert dunes">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Iguazu_Falls.jpg?width=700" alt="Iguazu jungle waterfall">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oia_Santorini_Blue_Domes.jpg?width=700" alt="Santorini blue domes">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Louise_Canada.JPG?width=700" alt="Mountain lake reflection at Lake Louise">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Al-Khazneh,_Petra,_Jordan.jpg?width=700" alt="Petra treasury facade">
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="stories">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Traveler stories</span>
+        <h2>6,200+ trips.<br>A few favorite notes.</h2>
+      </div>
+    </div>
+
+    <div class="testi-wrap reveal">
+      <div class="testi-slide active">
+        <img src="https://i.pravatar.cc/100?img=32" alt="Portrait of Amara Okafor">
+        <p class="quote">"Our guide in Kyoto knew which alley had the best mochi three streets before we asked. This wasn't a tour, it was a friendship with a itinerary."</p>
+        <div class="who">Amara Okafor</div>
+        <div class="role">Japan in Bloom, 2026</div>
+      </div>
+      <div class="testi-slide">
+        <img src="https://i.pravatar.cc/100?img=15" alt="Portrait of Daniel Reyes">
+        <p class="quote">"I've booked five trips with agencies before. None came close to the small-group energy of the Andes trek — twelve of us still text daily."</p>
+        <div class="who">Daniel Reyes</div>
+        <div class="role">Andes Adventure, 2025</div>
+      </div>
+      <div class="testi-slide">
+        <img src="https://i.pravatar.cc/100?img=47" alt="Portrait of Priya Nair">
+        <p class="quote">"The boat-hop between islands in Greece was planned around the light — every arrival felt like golden hour. Small detail, huge difference."</p>
+        <div class="who">Priya Nair</div>
+        <div class="role">Greek Island Hopper, 2026</div>
+      </div>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Before you ask</span>
+        <h2>Questions we get<br>on repeat.</h2>
+      </div>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q">
+          <span>What's actually included in the package price?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Flights from your chosen hub, all accommodation, local transport, a guide for every group activity, and at least one meal a day. Travel insurance and personal spending aren't included — we'll flag exactly what to budget for at booking.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>How small is a "small group," really?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>12 travelers maximum, most trips run with 8–10. You'll get first names, not room numbers.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Can I change my departure date after booking?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Yes — reschedule free up to 14 days before departure. Inside that window, a small rebooking fee applies depending on how far along your guide's local arrangements are.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Do you offer solo-traveler pricing?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Every package lists a solo supplement for a private room. Prefer to share? We'll pair you with another solo traveler of the same trip at no extra cost.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>What if the weather ruins a planned activity?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Your local guide carries a backup plan for every outdoor activity — we build slack into the schedule specifically for this. Nobody's Iceland trip has ever been just indoor cafes, but a couple have come close.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<div class="wrap">
+  <div class="news-band reveal">
+    <h3>Get the next departure before it fills up.</h3>
+    <div>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="you@email.com" required>
+        <button type="submit">Notify me</button>
+      </form>
+      <p class="news-msg" id="newsMsg">✓ You're on the list — check your inbox soon.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER / CONTACT ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2 16.5L21 8.5C22 8 22 6.7 21 6.3L4 3.5C3.3 3.4 2.8 4 3 4.7L5 10L2 12L5 13.5L4 19C3.8 19.7 4.3 20.3 5 20.1L14 17.5" stroke="var(--sun)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Wander &amp; Tide
+        </a>
+        <p>A small studio of trip designers building routes that feel personal — based in Dhaka, flying everywhere.</p>
+        <div class="socials" style="margin-top:22px;">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h2V4h-2a4 4 0 0 0-4 4v2H9v4h2v6h4v-6h2.5l.5-4H15V8z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4 4 0 0 0-6.9 3.7A11.5 11.5 0 0 1 3.6 4.9a4 4 0 0 0 1.3 5.4c-.6 0-1.3-.2-1.8-.5v.1a4 4 0 0 0 3.3 4 4 4 0 0 1-1.8.1 4 4 0 0 0 3.8 2.8A8 8 0 0 1 2 18.6 11.4 11.4 0 0 0 8.2 20c7.5 0 11.6-6.3 11.6-11.7v-.5c.8-.6 1.5-1.3 2.2-2z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#trips">Packages</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#stories">Traveler stories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#why">About us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Travel journal</a></li>
+          <li><a href="#">Partner with us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:hello@wanderandtide.com">hello@wanderandtide.com</a></li>
+          <li><a href="tel:+8801234567890">+880 123 456 7890</a></li>
+          <li><a href="#">House 12, Road 4, Savar, Dhaka</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Wander &amp; Tide. All routes fictional-friendly, all wanderlust real.</span>
+      <span>Made for wandering minds ✈</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ---------- Destination data ---------- */
+const destinations = [
+  {code:"DPS · BALI", name:"Bali, Indonesia", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Bali,_rice_terraces_1.jpg?width=700", price:"$1,240", duration:"7 days · Small group"},
+  {code:"JTR · SANTORINI", name:"Santorini, Greece", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Oia_Santorini_Blue_Domes.jpg?width=700", price:"$2,150", duration:"10 days · Island hop"},
+  {code:"KIX · KYOTO", name:"Kyoto, Japan", img:"https://commons.wikimedia.org/wiki/Special:FilePath/FushimiInariTorii.jpg?width=700", price:"$1,890", duration:"8 days · Culture trail"},
+  {code:"CUZ · PERU", name:"Machu Picchu, Peru", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Machu_Picchu,_Peru.jpg?width=700", price:"$1,560", duration:"6 days · Trek included"},
+  {code:"AMM · JORDAN", name:"Petra, Jordan", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Al-Khazneh,_Petra,_Jordan.jpg?width=700", price:"$1,720", duration:"7 days · Desert &amp; ruins"},
+  {code:"KEF · ICELAND", name:"Reykjavík, Iceland", img:"https://commons.wikimedia.org/wiki/Special:FilePath/GullfossOverview.jpg?width=700", price:"$2,340", duration:"9 days · Ring road"},
+];
+
+const grid = document.getElementById('passGrid');
+grid.innerHTML = destinations.map(d => `
+  <div class="pass">
+    <div class="pass-photo">
+      <img src="${d.img}" alt="${d.name}" loading="lazy">
+      <span class="pass-code">${d.code}</span>
+      <span class="pass-price">${d.price}</span>
+    </div>
+    <div class="perforation"><span class="hole l"></span><span class="hole r"></span></div>
+    <div class="pass-info">
+      <div class="route">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16.5L21 8.5C22 8 22 6.7 21 6.3L4 3.5C3.3 3.4 2.8 4 3 4.7L5 10L2 12L5 13.5L4 19C3.8 19.7 4.3 20.3 5 20.1L14 17.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        DAC → ${d.code.split(' · ')[0]}
+      </div>
+      <h3>${d.name}</h3>
+      <div class="meta">
+        <span class="duration">${d.duration}</span>
+        <span class="barcode">${Array.from({length:14}).map(()=>`<i style="height:${8+Math.random()*12}px"></i>`).join('')}</span>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+/* ---------- Header scroll state ---------- */
+const header = document.getElementById('siteHeader');
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+  toTop.classList.toggle('show', window.scrollY > 600);
+});
+toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ---------- Mobile nav ---------- */
+const hamBtn = document.getElementById('hamBtn');
+const mobileNav = document.getElementById('mobileNav');
+const closeNav = document.getElementById('closeNav');
+hamBtn.addEventListener('click', () => mobileNav.classList.add('open'));
+closeNav.addEventListener('click', () => mobileNav.classList.remove('open'));
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+/* ---------- Search button scrolls ---------- */
+document.getElementById('searchBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('destinations').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---------- Reveal on scroll ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.15});
+revealEls.forEach(el => io.observe(el));
+
+/* ---------- Testimonial slider ---------- */
+const slides = document.querySelectorAll('.testi-slide');
+const dotsWrap = document.getElementById('testiDots');
+let current = 0;
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  if(i===0) dot.classList.add('active');
+  dot.addEventListener('click', () => goTo(i));
+  dotsWrap.appendChild(dot);
+});
+function goTo(i){
+  slides[current].classList.remove('active');
+  dotsWrap.children[current].classList.remove('active');
+  current = i;
+  slides[current].classList.add('active');
+  dotsWrap.children[current].classList.add('active');
+}
+setInterval(() => goTo((current + 1) % slides.length), 5500);
+
+/* ---------- Newsletter fake submit ---------- */
+const newsForm = document.getElementById('newsForm');
+const newsMsg = document.getElementById('newsMsg');
+newsForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  newsMsg.style.display = 'block';
+  newsForm.reset();
+});
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ---------- Footer year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- Bulletproof image fallback ----------
+   If any photo fails to load for any reason, swap it for a themed
+   backup so a broken-image icon never appears. */
+function attachImgFallback(img){
+  img.addEventListener('error', function onErr(){
+    img.removeEventListener('error', onErr);
+    const seed = encodeURIComponent(img.alt || img.src || Math.random().toString(36).slice(2));
+    img.src = `https://picsum.photos/seed/${seed}/700/500`;
+  }, {once:true});
+}
+document.querySelectorAll('img').forEach(attachImgFallback);
+// Also guard images injected dynamically (destination cards)
+document.querySelectorAll('#passGrid img').forEach(attachImgFallback);
+
+/* Guard the hero + avatar backgrounds the same way */
+(function guardHeroBg(){
+  const heroMedia = document.querySelector('.hero-media');
+  const primaryUrl = 'https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloons_over_Cappadocia_1.jpg?width=1800';
+  const fallbackUrl = 'https://picsum.photos/seed/wanderhero/1800/1200';
+  const test = new Image();
+  test.onerror = function(){
+    heroMedia.style.backgroundImage =
+      `linear-gradient(180deg, rgba(8,45,42,0.35) 0%, rgba(8,45,42,0.25) 40%, rgba(6,30,28,0.85) 100%), url('${fallbackUrl}')`;
+  };
+  test.src = primaryUrl;
+})();
+</script>
+</body>
+</html>
